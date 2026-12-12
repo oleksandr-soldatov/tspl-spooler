@@ -1,0 +1,44 @@
+[project]
+name = "tspl-spooler"
+version = "0.1.0"
+description = "Print PDFs over the network on TSPL thermal label printers (Hotlabel S8 and similar), cropped and rotated to fit the label"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Oleksandr Soldatov" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["tspl", "label printer", "thermal printer", "cups", "airprint", "raspberry pi", "hotlabel"]
+classifiers = [
+    "Environment :: No Input/Output (Daemon)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Printing",
+]
+
+[project.urls]
+Repository = "https://github.com/oleksandr-soldatov/tspl-spooler"
+
+[project.scripts]
+tspl-spooler = "tspl_spooler.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "shellcheck-py>=0.11.0.1",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+extend-select = ["I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

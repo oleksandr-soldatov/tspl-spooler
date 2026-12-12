@@ -1,0 +1,7 @@
+# Options for tspl-spooler.service, see `tspl-spooler watch --help`.
+# After moving SPOOL_DIR, also allow writing to it: `systemctl edit tspl-spooler`, add ReadWritePaths=<new dir>
+SPOOL_DIR=/var/spool/tspl-spooler
+DEVICE=/dev/usb/lp0
+# Label formats replace the built-in ones, e.g.
+# EXTRA_ARGS=--format 4x6=101x152:3 --format 50x25=50x25 --format 62x29=62x29
+EXTRA_ARGS=

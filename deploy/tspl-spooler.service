@@ -1,0 +1,21 @@
+[Unit]
+Description=Print PDFs saved by CUPS on a TSPL label printer
+After=cups.service
+
+[Service]
+Environment=SPOOL_DIR=/var/spool/tspl-spooler DEVICE=/dev/usb/lp0 EXTRA_ARGS=
+EnvironmentFile=-/etc/default/tspl-spooler
+ExecStart=/usr/local/bin/tspl-spooler watch --dir ${SPOOL_DIR} --device ${DEVICE} $EXTRA_ARGS
+Restart=on-failure
+RestartSec=5
+
+# runs as root to read the jobs cups-pdf saves as whichever user printed them,
+# so everything except the spool directory is read-only
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ReadWritePaths=/var/spool/tspl-spooler
+
+[Install]
+WantedBy=multi-user.target
